@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>House Price Predictor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+<header>
+<h1>House Price Predictor</h1>
+<p class="subtitle">
+Simple ML-style regression demo — built by Iqbal Sofi
+</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Enter House Features</h2>
+<form id="price-form">
+<div class="field">
+<label for="sqft">Area (square feet)</label>
+<input type="number" id="sqft" min="300" max="6000" value="1200" required />
+</div>
+
+<div class="field">
+<label for="bedrooms">Bedrooms</label>
+<input type="number" id="bedrooms" min="1" max="8" value="3" required />
+</div>
+
+<div class="field">
+<label for="bathrooms">Bathrooms</label>
+<input type="number" id="bathrooms" min="1" max="5" value="2" step="0.5" required />
+</div>
+
+<div class="field">
+<label for="location">Location Type</label>
+<select id="location">
+<option value="urban">Urban (city center)</option>
+<option value="suburb" selected>Suburb</option>
+<option value="rural">Rural</option>
+</select>
+</div>
+
+<button type="submit">Predict Price</button>
+</form>
+</section>
+
+<section class="card result-card">
+<h2>Predicted Price</h2>
+<p id="prediction">$—</p>
+<p class="hint">
+This prediction uses a simple linear regression-style formula with
+different weights for size, rooms, and location.
+</p>
+</section>
+
+<section class="card">
+<h2>Model Explanation</h2>
+<p>
+This is a simplified regression model:
+</p>
+<pre class="formula">
+price = w₀
++ w₁ · area_sqft
++ w₂ · bedrooms
++ w₃ · bathrooms
++ w₄ · location_factor
+</pre>
+<p>
+The weights are chosen to roughly resemble typical U.S. housing
+patterns — urban locations and larger houses tend to be more expensive.
+</p>
+</section>
+</main>
+
+<footer>
+<p>Built as a portfolio demo for Data Science / ML by Iqbal Sofi.</p>
+</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
